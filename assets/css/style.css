@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --siakad-primary: #0d6efd;
+    --siakad-primary-dark: #0a58ca;
+    --siakad-bg: #f4f6f9;
+    --siakad-sidebar-width: 265px;
+    --siakad-topbar-height: 64px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--siakad-bg);
+    color: #212529;
+}
+
+/* App Shell */
+.siakad-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.siakad-sidebar {
+    width: var(--siakad-sidebar-width);
+    background: linear-gradient(180deg, var(--siakad-primary) 0%, var(--siakad-primary-dark) 100%);
+    color: #fff;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease;
+    box-shadow: 2px 0 12px rgba(13, 110, 253, 0.12);
+}
+
+.siakad-brand {
+    padding: 1.15rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: #fff;
+}
+
+.siakad-brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.siakad-brand-text {
+    line-height: 1.2;
+}
+
+.siakad-brand-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: block;
+}
+
+.siakad-brand-sub {
+    font-size: 0.72rem;
+    opacity: 0.85;
+    display: block;
+}
+
+.siakad-nav {
+    padding: 1rem 0.75rem;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.siakad-nav-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.65);
+    padding: 0.5rem 0.75rem 0.35rem;
+    margin-top: 0.5rem;
+}
+
+.siakad-nav-label:first-child {
+    margin-top: 0;
+}
+
+.siakad-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.62rem 0.85rem;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.88);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+    transition: all 0.15s ease;
+}
+
+.siakad-nav-link i {
+    font-size: 1.05rem;
+    width: 20px;
+    text-align: center;
+}
+
+.siakad-nav-link:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+}
+
+.siakad-nav-link.active {
+    background: #fff;
+    color: var(--siakad-primary-dark);
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.siakad-sidebar-footer {
+    padding: 0.9rem 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(0, 0, 0, 0.08);
+}
+
+/* Main Area */
+.siakad-main {
+    flex: 1;
+    margin-left: var(--siakad-sidebar-width);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.siakad-topbar {
+    height: var(--siakad-topbar-height);
+    background: #fff;
+    border-bottom: 1px solid #e5e9f2;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.siakad-content {
+    padding: 1.5rem;
+    flex: 1;
+}
+
+.siakad-footer {
+    padding: 0.9rem 1.5rem;
+    background: #fff;
+    border-top: 1px solid #e5e9f2;
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+/* Avatar */
+.siakad-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(13, 110, 253, 0.12);
+    color: var(--siakad-primary);
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Cards & Tables */
+.card {
+    border: 1px solid #e5e9f2;
+    border-radius: 12px;
+}
+
+.card-header {
+    background-color: #fff;
+    border-bottom: 1px solid #e5e9f2;
+    font-weight: 600;
+    padding: 0.9rem 1.25rem;
+    border-top-left-radius: 12px !important;
+    border-top-right-radius: 12px !important;
+}
+
+.siakad-stat-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.siakad-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(13, 110, 253, 0.08) !important;
+}
+
+.siakad-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+
+.table thead th {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6c757d;
+    font-weight: 700;
+    border-bottom-width: 1px;
+}
+
+/* Auth Split Screen */
+.siakad-auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: stretch;
+}
+
+.siakad-auth-banner {
+    background: linear-gradient(135deg, var(--siakad-primary) 0%, var(--siakad-primary-dark) 100%);
+    color: #fff;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.siakad-auth-form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: var(--siakad-bg);
+}
+
+/* Mobile Responsive */
+.siakad-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1035;
+}
+
+@media (max-width: 991.98px) {
+    .siakad-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .siakad-sidebar.show {
+        transform: translateX(0);
+    }
+
+    .siakad-backdrop.show {
+        display: block;
+    }
+
+    .siakad-main {
+        margin-left: 0;
+    }
+}
